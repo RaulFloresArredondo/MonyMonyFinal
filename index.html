@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mi Dinero - Gestión Financiera</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: #F1E9F7;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+
+            .phone-container {
+                width: 100%;
+                max-width: 375px;
+                background: #f8f9fa;
+                border-radius: 30px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                overflow: hidden;
+                position: relative;
+            }
+
+            .status-bar {
+                background: #ffffff;
+                padding: 10px 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 12px;
+                color: #333;
+            }
+
+            .header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                padding: 30px 20px;
+                color: white;
+                text-align: center;
+            }
+
+            .header h1 {
+                font-size: 28px;
+                margin-bottom: 10px;
+                font-weight: 600;
+            }
+
+            .balance-card {
+                background: rgba(255, 255, 255, 0.2);
+                backdrop-filter: blur(10px);
+                border-radius: 20px;
+                padding: 20px;
+                margin-top: 20px;
+                border: 1px solid rgba(255, 255, 255, 0.3);
+            }
+
+            .balance-label {
+                font-size: 22px;
+                opacity: 0.9;
+                margin-bottom: 5px;
+            }
+
+            .balance-amount {
+                font-size: 36px;
+                font-weight: bold;
+                letter-spacing: -1px;
+            }
+
+            .main-content {
+                padding: 30px 20px;
+                background: #f8f9fa;
+            }
+
+            .section-title {
+                font-size: 18px;
+                color: #333;
+                margin-bottom: 20px;
+                font-weight: 600;
+            }
+
+            .menu-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+
+            .menu-item {
+                background: white;
+                border-radius: 16px;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+                transition: all 0.3s ease;
+                cursor: pointer;
+                border: 2px solid transparent;
+                text-decoration: none;
+            }
+
+            .menu-item:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+                border-color: #667eea;
+            }
+
+            .menu-item:active {
+                transform: translateY(-2px);
+            }
+
+            /* ICONOS CON IMAGEN */
+            .icon {
+                width: 50px;
+                height: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 12px;
+            }
+
+            .icon-img {
+                width: 40px;
+                height: 40px;
+                object-fit: contain;
+            }
+
+            .menu-label {
+                font-size: 15px;
+                color: #555;
+                font-weight: 500;
+                text-align: center;
+            }
+
+            .quick-actions {
+                background: white;
+                border-radius: 16px;
+                padding: 20px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            }
+
+            .action-btn {
+                display: inline-block;
+                text-align: center;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border: none;
+                border-radius: 12px;
+                padding: 15px;
+                width: 100%;
+                font-size: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                text-decoration: none;
+            }
+
+            .action-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            }
+
+            .action-btn:active {
+                transform: translateY(0);
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="phone-container">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 📡 🔋</span>
+            </div>
+
+            <div class="header">
+                <h1>Mony Mony</h1>
+                <div class="balance-card">
+                    <div class="balance-label">Balance Total</div>
+                    <div class="balance-amount">$15,250.00</div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <h2 class="section-title">Menu principal</h2>
+
+                <div class="menu-grid">
+
+                    <!-- INGRESOS -->
+                    <a href="ingresos.html" class="menu-item">
+                        <div class="icon">
+                            <img src="img/dinero.png" class="icon-img">
+                        </div>
+                        <span class="menu-label">Ingresos</span>
+                    </a>
+
+                    <!-- GASTOS -->
+                    <a href="gastos.html" class="menu-item">
+                        <div class="icon">
+                            <img src="img/gastando-dinero.png" class="icon-img">
+                        </div>
+                        <span class="menu-label">Gastos</span>
+                    </a>
+
+                    <!-- AHORROS -->
+                    <a href="ahorros.html" class="menu-item">
+                        <div class="icon">
+                            <img src="img/hucha.png" class="icon-img">
+                        </div>
+                        <span class="menu-label">Ahorros</span>
+                    </a>
+
+                    <!-- CATEGORÍAS -->
+                    <a href="categoria.html" class="menu-item">
+                        <div class="icon">
+                            <img src="img/categorias.png" class="icon-img">
+                        </div>
+                        <span class="menu-label">Categorías</span>
+                    </a>
+
+                </div>
+
+                <div class="quick-actions">
+                    <center><h3 style="margin-bottom: 15px; color: #333; font-size: 23px;">Acción Rápida</h3></center>
+                    <a href="agregar_gasto.html" class="action-btn">+ Registrar Gasto</a>
+                </div>
+
+            </div>
+        </div>
+    </body>
+</html>

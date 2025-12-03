@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MonyMony-Añadir ICategoria</title>
+        <link rel="stylesheet" href="styles.css">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            .form-input.styled-textarea {
+                width: 100%;
+                padding: 12px 16px;
+                border: none;
+                border-radius: 12px;
+                font-size: 16px;
+                font-family: inherit;
+                background-color: #f5f5f5;
+                color: #333;
+                resize: none;
+                box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+                transition: background-color 0.3s ease, box-shadow 0.3s ease;
+                line-height: 1.4;
+            }
+
+            .form-input.styled-textarea:focus {
+                outline: none;
+                background-color: #eaeaea;
+                box-shadow: 0 0 0 2px rgba(130, 88, 255, 0.2);
+            }
+
+
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: #F1E9F7;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+
+            .phone {
+                width: 375px;
+                height: 812px;
+                background: #fff;
+                border-radius: 30px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .top-bar {
+                height: 30px;
+                padding: 10px 20px;
+                font-size: 14px;
+                color: #000;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .header {
+                background: white;
+                color: black;
+                padding: 20px;
+                text-align: center;
+                border-bottom-left-radius: 30px;
+                border-bottom-right-radius: 30px;
+                position: relative;
+            }
+
+            .header h1 {
+                font-size: 20px;
+                font-weight: bold;
+            }
+
+            /* Botón de regreso personalizado */
+            .back-button {
+                position: absolute;
+                left: 20px;
+                top: 20px;
+                width: 40px;
+                height: 40px;
+                background-color: #e0e0e0;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+                transition: background-color 0.3s ease;
+            }
+
+            .back-button:hover {
+                background-color: #d6d6d6;
+            }
+
+            .back-button .icon {
+                font-size: 20px;
+                color: #5a2a91; /* Morado */
+                font-weight: bold;
+            }
+
+            .menu {
+                flex: 1;
+                background: #fff;
+                padding: 16px;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+            }
+
+            .content {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .section {
+                background: #f5f5f5;
+                padding: 14px;
+                border-radius: 15px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            }
+
+            .section h3 {
+                font-size: 14px;
+                color: #444;
+                margin-bottom: 5px;
+            }
+
+            .section p {
+                font-size: 16px;
+                font-weight: bold;
+                color: #28a745;
+            }
+
+            #incomeChart {
+                display: block;
+                margin: 10px auto 0;
+                width: 150px !important;
+                height: 150px !important;
+            }
+
+            .legend {
+                margin-top: 5px;
+                text-align: center;
+                font-size: 12px;
+                color: #555;
+            }
+
+            .legend span {
+                margin: 0 6px;
+            }
+
+            .quick-action {
+                margin-top: 500px;
+                margin-bottom: 45px;
+            }
+
+            .quick-action button {
+                width: 100%;
+                padding: 12px;
+                background: linear-gradient(to right, #8358ff, #9b75ff);
+                color: white;
+                border: none;
+                border-radius: 12px;
+                font-size: 15px;
+                font-weight: bold;
+                cursor: pointer;
+                box-shadow: 0 3px 8px rgba(139, 92, 246, 0.4);
+                transition: background 0.3s ease;
+            }
+
+            .quick-action button:hover {
+                background: linear-gradient(to right, #6e3fff, #8b5fff);
+            }
+
+            .btn {
+                display: inline-block;
+                width: 100%;
+                padding: 12px;
+                background: linear-gradient(to right, #8358ff, #9b75ff);
+                color: white;
+                border-radius: 12px;
+                font-size: 15px;
+                font-weight: bold;
+                text-align: center;
+                text-decoration: none;
+                cursor: pointer;
+                box-shadow: 0 3px 8px rgba(139, 92, 246, 0.4);
+                transition: background 0.3s ease;
+            }
+
+            .btn:hover {
+                background: linear-gradient(to right, #6e3fff, #8b5fff);
+            }
+
+            .formulario {
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .formulario label {
+                font-size: 14px;
+                font-weight: bold;
+                color: #333;
+            }
+
+            .formulario input[type="number"],
+            .formulario select {
+                width: 100%;
+                padding: 12px;
+                border: none;
+                border-radius: 12px;
+                font-size: 16px;
+                background-color: #f5f5f5;
+                color: #333;
+            }
+
+            .formulario input::placeholder {
+                color: #999;
+            }
+
+            .formulario select {
+                appearance: none;
+                background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="gray" viewBox="0 0 20 20"><path d="M7 7l3 3 3-3z"/></svg>');
+                background-repeat: no-repeat;
+                background-position: right 10px center;
+                background-size: 12px;
+            }
+
+            .formulario button {
+                margin-top: 10px;
+            }
+        </style>
+
+    </head>
+    <body>
+        <div class="phone">
+            <div class="top-bar">
+                <span>9:41</span>
+                <span>📶 📡 🔋</span>
+            </div>
+            <div class="header">
+                <a href="categoria.html" class="back-button">&larr;</a>
+                <h1>Añadir categoria</h1>
+            </div>
+
+            <div class="formulario">
+                <label for="categoria">Categoría:</label>
+                <div class="input-wrapper">
+                    <textarea 
+                        id="categoria" 
+                        class="form-input styled-textarea" 
+                        rows="1" 
+                        placeholder="Ej. Doctor"
+                        ></textarea>
+                </div>
+
+                <div class="quick-action">
+                    <button type="submit" class="btn-primary" onclick="event.preventDefault(); alert('¡Categoría registrada exitosamente! 🎉')">
+                        REGISTRAR CATEGORÍA
+                    </button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
